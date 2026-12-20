@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 건강 기록</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="건강기록">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f8f9fb;--card:#fff;--tx:#1d2733;--mu:#6b7785;--ac:#1d4ed8;--ac2:#e6ecfc;--bd:#dfe4ea;--wa:#e0653a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c22;--card:#212830;--tx:#e8ecf1;--mu:#9aa6b4;--ac:#6b9bff;--ac2:#22304f;--bd:#323b46;--wa:#f08a62}}
+:root[data-theme="dark"]{--bg:#171c22;--card:#212830;--tx:#e8ecf1;--mu:#9aa6b4;--ac:#6b9bff;--ac2:#22304f;--bd:#323b46;--wa:#f08a62}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;padding:8px 13px;border-radius:20px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px;color:var(--mu);font-weight:600}
+.mu{color:var(--mu);font-size:13px}.big{font-size:28px;font-weight:700;line-height:1.2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12px;color:var(--mu)}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;margin-top:2px}
+button.b{border:0;background:var(--ac);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer}
+button.s{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;padding:7px 11px;border-radius:8px;cursor:pointer}
+button.s.on{background:var(--ac2);border-color:var(--ac);color:var(--ac);font-weight:600}
+.x{border:0;background:none;color:var(--mu);cursor:pointer;font-size:18px;padding:0 6px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--bd);gap:8px}
+.li:first-of-type{border-top:0}.li>div:first-child{min-width:0}
+.msg{background:var(--ac2);color:var(--ac);padding:8px 12px;border-radius:8px;font-weight:600;margin-bottom:12px}
+svg{max-width:100%;height:auto}.wk{display:flex;gap:6px}.wk div{flex:1;text-align:center;font-size:12px;color:var(--mu)}
+.wk b{display:block;height:26px;line-height:26px;border-radius:50%;margin:2px auto 0;width:26px;background:var(--bd);color:var(--mu);font-size:12px}.wk b.on{background:var(--ac);color:#fff}
+.pt{display:flex;gap:6px;align-items:center}.pt select{width:72px}
+.dg{display:grid;gap:12px;grid-template-columns:1fr}.dg .card{margin:0}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dg button.s,.dg button.b{min-height:40px}.nrw{max-width:640px;margin:0 auto}
+@media(min-width:700px){.dg{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px) and (orientation:landscape){.dg{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main><nav id="nav"></nav><div id="app"></div></main>
+<script>
+const FOOD="공기밥,300,66,5,1;현미밥,310,66,6,2;김치찌개,250,12,18,14;된장찌개,160,12,12,8;순두부찌개,220,10,16,12;제육볶음,480,22,30,30;제육덮밥,750,100,30,24;불고기,350,20,28,18;김밥(1줄),480,78,15,11;라면,500,80,10,16;컵라면,400,55,8,16;비빔밥,650,100,22,16;김치볶음밥,620,90,14,22;삼겹살(200g),660,0,34,56;닭가슴살(100g),110,0,23,2;계란후라이(1개),90,0,6,7;삶은계란(1개),75,1,6,5;두부(반모),140,4,14,8;닭가슴살 샐러드,300,20,28,10;고구마(중1개),150,35,2,0;바나나(1개),90,23,1,0;사과(1개),100,25,0,0;그릭요거트,100,8,10,3;우유(200ml),130,10,7,7;아메리카노,10,2,0,0;카페라떼,150,12,8,8;단백질쉐이크,150,5,25,3;오트밀,150,27,5,3;식빵(1장),130,24,4,2;샌드위치,350,40,16,14;떡볶이,500,95,10,8;순대,400,50,18,14;치킨(반마리),1000,40,70,60;피자(2조각),600,70,24,24;햄버거,500,40,25,26;짜장면,800,130,22,22;짬뽕,700,90,30,20;냉면,550,100,18,8;칼국수,600,100,22,10;국밥,700,80,32,24;삼계탕,800,40,60,45;갈비탕,550,15,40,35;참치캔(반캔),130,0,15,8;김치(1접시),15,3,1,0;콜라(1캔),140,35,0,0;맥주(500ml),210,17,2,0;소주(1병),400,0,0,0;과자(1봉),500,60,6,25;아이스크림,250,30,4,12;견과류(1줌),170,6,5,15;편의점 도시락,700,100,22,22".split(";").map(s=>{const a=s.split(",");return{n:a[0],k:+a[1],c:+a[2],p:+a[3],f:+a[4]}});
+const MEALS=["아침","점심","저녁","간식"],PARTS=["가슴","등","하체","어깨","팔","복근","유산소","전신"],STROKES=["자유형","배영","평영","접영","혼합"];
+const IB=[["wt","체중","kg"],["mu","골격근량","kg"],["fm","체지방량","kg"],["fp","체지방률","%"],["bmi","BMI",""],["bmr","기초대사량","kcal"],["vf","내장지방","레벨"]];
+const def=()=>({inbody:[],waist:[],meals:{},drink:{},water:{},wo:{},my:[],set:{gw:"",sd:"2027-01-01",gd:"2027-09-30",kcal:"",pro:"",water:2000}});
+function load(){try{const v=JSON.parse(localStorage.getItem("hs1"));if(v){const d=def();return Object.assign(d,v,{set:Object.assign(d.set,v.set||{})})}}catch(e){}return def()}
+function save(){try{localStorage.setItem("hs1",JSON.stringify(S))}catch(e){}}
+let P=(()=>{try{return JSON.parse(localStorage.getItem("hs1p"))||{}}catch(e){return{}}})(),pm="";
+function saveP(){try{localStorage.setItem("hs1p",JSON.stringify(P));return 1}catch(e){return 0}}
+function addP(m,el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);((P[cur]=P[cur]||{})[m]=P[cur][m]||[]).push(c.toDataURL("image/jpeg",.7));if(!saveP()){P[cur][m].pop();saveP();pm="저장 공간이 가득 찼어요. 오래된 사진을 지운 뒤 다시 추가해주세요."}render()};im.src=r.result};r.readAsDataURL(f)}
+function delP(m,i){P[cur][m].splice(i,1);saveP();render()}
+function zoom(m,i){const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px";d.innerHTML='<img style="max-width:100%;max-height:100%;border-radius:8px">';d.firstChild.src=P[cur][m][i];d.onclick=()=>d.remove();document.body.appendChild(d)}
+function togD(){if(S.drink[cur])delete S.drink[cur];else S.drink[cur]=1;save();render()}
+function drinkCard(){const on=S.drink[cur];return`<div class="card row" style="justify-content:space-between"><div><h3 style="margin:0">음주</h3><div class="mu">${on?"음주한 날이에요. 술과 안주는 위 식단에 같이 기록하세요.":"음주했다면 체크하세요."}</div></div><button class="${on?"b":"s"}" onclick="togD()">${on?"🍺 음주함":"음주 체크"}</button></div>`}
+function photoSec(){const w=pm;pm="";return`<h3 style="margin-top:14px">식사 사진</h3>${w?`<div class="msg">${w}</div>`:""}`+MEALS.map(m=>{const a=(P[cur]||{})[m]||[];return`<div style="margin-bottom:10px"><div class="row"><b>${m}</b><label style="display:inline-block;cursor:pointer;margin:0;color:var(--tx);font-size:14px;padding:6px 11px;border:1px solid var(--bd);border-radius:8px">📷 사진 추가<input type="file" accept="image/*" style="display:none" onchange="addP('${m}',this)"></label></div><div class="row" style="margin-top:6px">${a.map((u,i)=>`<span style="position:relative"><img src="${u}" onclick="zoom('${m}',${i})" style="width:76px;height:76px;object-fit:cover;border-radius:8px;display:block;cursor:pointer"><button class="x" style="position:absolute;top:-6px;right:-6px;background:var(--card);border:1px solid var(--bd);border-radius:50%;width:22px;height:22px;line-height:18px;padding:0" onclick="delP('${m}',${i})">×</button></span>`).join("")}</div></div>`}).join("")}
+const p2=n=>String(n).padStart(2,"0"),fd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),td=()=>fd(new Date());
+const ad=(s,n)=>{const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return fd(d)};
+const md=s=>+s.slice(5,7)+"/"+ +s.slice(8),$=s=>document.querySelector(s),v=i=>$("#"+i).value,n=i=>{const x=parseFloat(v(i));return isNaN(x)?null:x};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),R=Math.round;
+let S=load(),cur=td()<S.set.sd?S.set.sd:td(),tab="dash",meal="아침",q="",wm="simple",wt="헬스",met="wt",rng=7,res=[],bk="";
+const TABS=[["dash","대시보드"],["diet","식단"],["wo","운동"],["body","인바디·허리"],["rev","리뷰"],["set","설정"]];
+const sum=d=>(S.meals[d]||[]).reduce((a,e)=>({k:a.k+e.k,c:a.c+e.c,p:a.p+e.p,f:a.f+e.f}),{k:0,c:0,p:0,f:0});
+const lastW=()=>{const a=S.inbody.filter(x=>x.wt);return a.length?a[a.length-1].wt:null};
+const has=d=>(S.meals[d]||[]).length||(S.wo[d]||[]).length||(S.water[d]||0)>0;
+function streak(){let d=td(),c=0;if(!has(d))d=ad(d,-1);while(has(d)){c++;d=ad(d,-1)}return c}
+function chart(pts){if(!pts.length)return'<p class="mu">기록이 쌓이면 그래프가 보여요.</p>';const W=320,H=130,P=26,N=pts.length,ys=pts.map(a=>a.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn==mx){mn-=1;mx+=1}
+const X=i=>N==1?W/2:P+i*(W-2*P)/(N-1),Y=y=>H-24-(y-mn)/(mx-mn)*(H-54);let s=`<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts.map((a,i)=>X(i)+","+Y(a.y)).join(" ")}"/>`;
+pts.forEach((a,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(a.y)}" r="3.5" fill="var(--ac)"/>`;if(N<=8||i==0||i==N-1)s+=`<text x="${X(i)}" y="${Y(a.y)-8}" font-size="11" text-anchor="middle" fill="var(--tx)">${a.y}</text>`;if(i==0||i==N-1||N<=5)s+=`<text x="${X(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--mu)">${md(a.x)}</text>`});return s+"</svg>"}
+function donut(t){const a=t.c*4,b=t.p*4,c=t.f*9,T=a+b+c;if(!T)return'<p class="mu">식단을 추가하면 탄단지 비율이 나와요.</p>';const pc=[a,b,c].map(x=>x/T*100),col=["#e0a93a","#3b6fe0","#8b5cf6"],nm=["탄수화물","단백질","지방"];let off=25,s='<svg viewBox="0 0 42 42" width="120" height="120">';
+pc.forEach((x,i)=>{s+=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${col[i]}" stroke-width="6" stroke-dasharray="${x} ${100-x}" stroke-dashoffset="${off}"/>`;off-=x});
+return`<div class="row" style="gap:16px">${s}</svg><div>${pc.map((x,i)=>`<div><span style="color:${col[i]}">●</span> ${nm[i]} ${R(x)}% <span class="mu">${R([t.c,t.p,t.f][i])}g</span></div>`).join("")}</div></div>`}
+function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
+function go(t){tab=t;render()}
+function render(){nav();$("#app").className=tab=="dash"?"":"nrw";$("#app").innerHTML=({dash,diet,wo,body,rev,set})[tab]();if(tab=="diet")list();if(tab=="wo")hint()}
+function dateBar(){return`<div class="card row"><button class="s" onclick="setD(-1)">‹</button><input type="date" id="dt" value="${cur}" min="${S.set.sd}" onchange="cur=this.value||cur;render()" style="flex:1;width:auto"><button class="s" onclick="setD(1)">›</button></div>`}
+function setD(k){cur=ad(cur,k);if(cur<S.set.sd)cur=S.set.sd;render()}
+function waterCard(d){const w=S.water[d]||0,g=+S.set.water||2000;return`<div class="card"><h3>물 섭취</h3><div class="row" style="justify-content:space-between"><div><span class="big">${w}</span> <span class="mu">/ ${g} mL</span></div><button class="s" onclick="addW(-500)">되돌리기 −500</button></div><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,w/g*100)}%"></i></div><div class="row"><button class="b" onclick="addW(500)">+500</button><button class="s" onclick="addW(300)">+300</button><button class="s" onclick="addW(200)">+200</button><input id="wc" type="number" placeholder="직접 입력 mL" style="width:130px;margin:0"><button class="s" onclick="addW(n('wc')||0)">추가</button></div></div>`}
+function addW(x){S.water[cur]=Math.max(0,(S.water[cur]||0)+x);save();render()}
+function dashOld(){const d=td(),t=sum(d),g=+S.set.kcal||0,w=lastW(),gw=+S.set.gw||0,pts=S.inbody.filter(x=>x.wt).map(x=>({x:x.d,y:x.wt}));
+let rem="인바디와 목표 체중을 입력하면 남은 양이 표시돼요.";if(w&&gw){const df=R((w-gw)*10)/10,days=Math.ceil((new Date(S.set.gd)-new Date(d))/864e5);rem=df>0?`목표까지 <b>${df}kg</b> 남음${days>0?` · D-${days}`:""}`:"목표 체중에 도달했어요."}
+const eaten=has(d);const sw=S.set;
+return`${eaten?"":'<div class="msg">오늘 기록이 아직 없어요.</div>'}<div class="g2"><div class="card"><h3>오늘 섭취</h3><div class="big">${R(t.k)}<span class="mu"> kcal</span></div>${g?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,t.k/g*100)}%"></i></div><div class="mu">목표 ${g}kcal</div>`:'<div class="mu">설정에서 목표 입력</div>'}</div><div class="card"><h3>연속 기록</h3><div class="big">${streak()}<span class="mu"> 일</span></div><div class="mu">식단·운동·물 중 하나</div></div></div>${waterCard(d)}<div class="card"><h3>체중 추이 (인바디 기준)</h3>${chart(pts)}<div style="margin-top:6px">${rem}</div></div>`}
+let dt='kc',wst=null;
+function dash(){if(cur<S.set.sd)cur=S.set.sd;const d=cur,t=sum(d),g=+S.set.kcal||0,gw=+S.set.gw||0,wg=+S.set.water||2000,WK='일월화수목금토',dow=x=>WK[new Date(x+'T00:00:00').getDay()],sd=S.set.sd||'2027-01-01',hi=td()<sd||ad(td(),-6)<sd?sd:ad(td(),-6),ws0=(w=>w<sd?sd:w>hi?hi:w)(wst||hi),days=[...Array(7)].map((_,i)=>ad(ws0,i));
+const head=`<div class="row" style="margin-bottom:10px"><span class="big" style="font-size:24px">대시보드</span><span style="background:var(--ac2);color:var(--ac);padding:2px 10px;border-radius:12px;font-weight:600;font-size:13px">🔥 ${streak()}일 연속</span><span class="mu">${(k=>k<0?'시작 D'+k:'Day '+(k+1))(Math.round((new Date(td()+'T00:00:00')-new Date(S.set.sd+'T00:00:00'))/864e5))}</span></div>${d==td()&&!has(d)?'<div class="msg">오늘 기록이 아직 없어요.</div>':''}`;
+const nb=(t,w,on)=>`<button class="s" style="flex:0 0 auto;min-height:56px${on?'':';opacity:.3'}" ${on?'':'disabled'} onclick="wst='${ad(ws0,w)}';render()">${t}</button>`,strip=`<div class="row" style="flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px;gap:6px">${nb('‹',-7,ws0>sd)}${days.map(x=>`<button class="s ${x==d?'on':''}" style="flex:0 0 auto;min-width:52px;text-align:center;line-height:1.3" onclick="cur='${x}';render()">${dow(x)}<br><b>${+x.slice(8)}</b><br><span style="color:${has(x)?'var(--ac)':'transparent'}">●</span></button>`).join('')}${nb('›',7,ws0<hi)}</div>`;
+const rem=g-R(t.k),kc=`<div class="card"><h3>${d==td()?'오늘':md(d)} 섭취</h3><div class="big">${R(t.k)}<span class="mu"> kcal${g?' / '+g:''}</span></div>${g?`<div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,t.k/g*100)}%${t.k>g?';background:var(--wa)':''}"></i></div><div class="mu">${rem>=0?rem+'kcal 남음':-rem+'kcal 초과'}</div>`:'<div class="mu">설정에서 목표 칼로리를 입력하면 남은 양이 표시돼요.</div>'}</div>`;
+const T=t.c*4+t.p*4+t.f*9||1,mc=[['탄수화물',t.c,t.c*4,'#e0a93a'],['단백질',t.p,t.p*4,'var(--ac)'],['지방',t.f,t.f*9,'#8b5cf6']],mac=`<div class="g3">${mc.map(m=>`<div class="card" style="text-align:center;padding:12px 6px"><div class="mu" style="color:${m[3]}">${m[0]}</div><div class="big" style="font-size:22px">${R(m[1])}<span class="mu">g</span></div><div class="mu">${R(m[2]/T*100)}%</div></div>`).join('')}</div>`;
+const ms=(S.meals[d]||[]).map(x=>x.m),pr=+S.set.pro||0,ck=[['물 목표',(S.water[d]||0)>=wg],['아침·점심·저녁 기록',['아침','점심','저녁'].every(m=>ms.includes(m))],['운동',(S.wo[d]||[]).length>0],['음주 없음',has(d)&&!S.drink[d]]].concat(g?[['칼로리 목표 이내',t.k>0&&t.k<=g]]:[],pr?[['단백질 목표',t.p>=pr]]:[]),dn=ck.filter(c=>c[1]).length,pc=dn/ck.length*100,ring=`<div class="card"><h3>${d==td()?'오늘':md(d)} 체크</h3><div class="row" style="gap:16px;flex-wrap:nowrap"><svg viewBox="0 0 42 42" width="96" height="96"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--bd)" stroke-width="5"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${pc} ${100-pc}" stroke-dashoffset="25"/><text x="21" y="24" font-size="9" font-weight="700" text-anchor="middle" fill="var(--tx)">${dn}/${ck.length}</text></svg><div>${ck.map(c=>`<div>${c[1]?'✅':'⬜'} ${c[0]}</div>`).join('')}</div></div></div>`;
+const mon=ad(d,-((new Date(d+'T00:00:00').getDay()+6)%7));let wc=0;for(let i=0;i<7;i++)wc+=(S.wo[ad(mon,i)]||[]).length>0;const e=S.wo[d]||[],
+wk=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">운동</h3><span class="mu">이번 주 ${wc}회</span></div>${e.length?e.map(x=>`<div class="li"><div>${wlab(x)}</div><div class="mu">${x.min?x.min+'분 · ':''}${x.kcal}kcal</div></div>`).join(''):'<p class="mu" style="margin:8px 0 0">기록이 없어요.</p>'}<button class="s" style="margin-top:8px" onclick="go('wo')">운동 기록하기</button></div>`;
+const kinds={kc:['섭취',x=>R(sum(x).k),g],wo:['운동(분)',x=>(S.wo[x]||[]).reduce((a,y)=>a+(y.min||0),0),0],wa:['물(mL)',x=>S.water[x]||0,wg]},kd=kinds[dt],vs=days.map(kd[1]),mx=Math.max(...vs,kd[2],1);let sv='<svg viewBox="0 0 320 160">';
+days.forEach((x,i)=>{const h=vs[i]/mx*100,bx=14+i*43;sv+=`<rect x="${bx}" y="${125-h}" width="30" height="${h}" rx="6" fill="var(--ac)" opacity="${x==d?1:.35}"/><text x="${bx+15}" y="${119-h}" font-size="10" text-anchor="middle" fill="var(--tx)">${vs[i]||''}</text><text x="${bx+15}" y="145" font-size="11" text-anchor="middle" fill="var(--mu)">${dow(x)}</text>`});
+if(kd[2])sv+=`<line x1="6" x2="314" y1="${125-kd[2]/mx*100}" y2="${125-kd[2]/mx*100}" stroke="var(--wa)" stroke-dasharray="4 3"/>`;
+const wkc=`<div class="card"><div class="row" style="margin-bottom:6px">${Object.keys(kinds).map(k=>`<button class="s ${dt==k?'on':''}" onclick="dt='${k}';render()">${kinds[k][0]}</button>`).join('')}</div>${sv}</svg><div class="row" style="justify-content:space-between;flex-wrap:nowrap">${nb('‹',-7,ws0>sd)}<div class="mu" style="text-align:center">${kd[2]?'점선은 목표 · ':''}${md(days[0])} ~ ${md(days[6])}</div>${nb('›',7,ws0<hi)}</div></div>`;
+const ib=S.inbody.filter(x=>x.wt),w=ib.length?ib[ib.length-1]:null,st=ib.length?ib[0].wt:0;let wb;
+if(!w)wb='<p class="mu">인바디를 기록하면 체중 카드가 채워져요.</p>';else{const left=gw?R((w.wt-gw)*10)/10:0,pg=gw&&st>gw?Math.max(0,Math.min(100,(st-w.wt)/(st-gw)*100)):0,dd=Math.ceil((new Date(S.set.gd)-new Date(td()))/864e5);
+wb=`<div class="row" style="justify-content:space-between"><div><span class="big">${w.wt}</span> <span class="mu">kg</span></div>${gw?`<span class="mu">목표 ${gw}kg</span>`:''}</div>${gw?`<div class="bar" style="margin:8px 0"><i style="width:${pg}%"></i></div><div class="mu">${left>0?left+'kg 남음'+(dd>0?' · D-'+dd:''):'목표 체중 도달!'}</div>`:'<div class="mu">설정에서 목표 체중을 입력하세요.</div>'}<div class="g3" style="margin:10px 0 6px"><div><div class="mu">체지방률</div><b>${w.fp!=null?w.fp+'%':'-'}</b></div><div><div class="mu">BMI</div><b>${w.bmi!=null?w.bmi:'-'}</b></div><div><div class="mu">골격근량</div><b>${w.mu!=null?w.mu+'kg':'-'}</b></div></div>${chart(ib.map(x=>({x:x.d,y:x.wt})))}`}
+const wcard=`<div class="card"><h3>체중</h3>${wb}</div>`,wa=S.waist,wl=wa.length?wa[wa.length-1]:null,dl=wl&&wa.length>1?R((wl.c-wa[0].c)*10)/10:0,
+wz=`<div class="card"><h3>허리둘레</h3>${wl?`<div class="big">${wl.c}<span class="mu"> cm</span></div>${wa.length>1?`<div class="mu">처음 대비 ${dl>0?'+':''}${dl}cm</div>`:''}${chart(wa.map(x=>({x:x.d,y:x.c})))}`:'<p class="mu">주 1회 허리둘레를 기록해보세요.</p>'}</div>`;
+return head+strip+`<div class="dg">${kc}${mac}${waterCard(d)}${ring}${wk}${wkc}${wcard}${wz}</div>`}
+function list(){const el=$("#fl");if(!el)return;const k=q.trim();res=k?[...S.my,...FOOD].filter((x,i,a)=>x.n.includes(k)&&a.findIndex(y=>y.n==x.n)==i).slice(0,12):S.my.slice(0,10);
+el.innerHTML=res.length?res.map((x,i)=>`<div class="li"><div>${esc(x.n)}<div class="mu">${x.k}kcal · 탄${x.c} 단${x.p} 지${x.f}</div></div><div class="pt"><select id="pt${i}"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select><button class="b" onclick="addF(${i})">+</button></div></div>`).join(""):`<p class="mu">${k?"DB에 없어요. 아래에서 직접 입력하세요.":"최근 먹은 음식이 여기 떠요. 검색해서 추가해보세요."}</p>`}
+function pushMeal(x,m){(S.meals[cur]=S.meals[cur]||[]).push({m:meal,n:x.n,x:m,k:R(x.k*m),c:x.c*m,p:x.p*m,f:x.f*m});S.my=[x,...S.my.filter(y=>y.n!=x.n)].slice(0,60);save()}
+function addF(i){pushMeal(res[i],+v("pt"+i));render()}
+function addC(){const nm=v("cn").trim(),k=n("ck");if(!nm||k==null)return;pushMeal({n:nm,k,c:n("cc")||0,p:n("cp")||0,f:n("cf")||0},1);render()}
+function delM(i){S.meals[cur].splice(i,1);save();render()}
+function copyY(){const y=S.meals[ad(cur,-1)]||[];if(!y.length)return;S.meals[cur]=(S.meals[cur]||[]).concat(JSON.parse(JSON.stringify(y)));save();render()}
+function diet(){const t=sum(cur),e=S.meals[cur]||[],g=+S.set.kcal||0,pr=+S.set.pro||0;
+return dateBar()+`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="big">${R(t.k)}</span> <span class="mu">kcal${g?` / ${g}`:""}</span></div><button class="s" onclick="copyY()">어제 식단 복사</button></div>${pr?`<div class="mu">단백질 ${R(t.p)} / ${pr}g</div>`:""}<div style="margin-top:8px">${donut(t)}</div></div>
+<div class="card"><h2>음식 추가</h2><div class="row" style="margin-bottom:8px">${MEALS.map(m=>`<button class="s ${meal==m?"on":""}" onclick="meal='${m}';render()">${m}</button>`).join("")}</div><input placeholder="음식 검색 (예: 제육)" value="${esc(q)}" oninput="q=this.value;list()"><div id="fl"></div>
+<details style="margin-top:8px"><summary class="mu" style="cursor:pointer">DB에 없나요? 직접 입력</summary><div class="g2" style="margin-top:8px"><label>음식 이름<input id="cn"></label><label>칼로리 (kcal)<input id="ck" type="number"></label><label>탄수화물 g (선택)<input id="cc" type="number"></label><label>단백질 g (선택)<input id="cp" type="number"></label><label>지방 g (선택)<input id="cf" type="number"></label></div><button class="b" style="margin-top:8px" onclick="addC()">${meal}에 추가</button></details></div>
+<div class="card"><h2>오늘 먹은 것</h2>${e.length?MEALS.map(m=>{const a=e.map((x,i)=>[x,i]).filter(z=>z[0].m==m);return a.length?`<h3 style="margin-top:8px">${m}</h3>`+a.map(z=>`<div class="li"><div>${esc(z[0].n)} <span class="mu">×${z[0].x}</span></div><div>${z[0].k}kcal<button class="x" onclick="delM(${z[1]})">×</button></div></div>`).join(""):""}).join(""):'<p class="mu">아직 기록이 없어요.</p>'}${photoSec()}</div>`+drinkCard()+waterCard(cur)}
+function estK(x){const m=x.min||(x.s?x.s*3:0);return R((x.t=="수영"?7:5)*(lastW()||70)*m/60)}
+function addWo(){let x={t:wt};if(wt=="수영"){x.dist=n("wd");x.stroke=v("ws");x.min=n("wm")}else{x.part=v("wp");if(wm=="detail"){x.name=v("wn").trim();x.w=n("ww");x.r=n("wr");x.s=n("ws");x.min=n("wm")}else x.min=n("wm")}
+if(!x.min&&!x.s)return;x.kcal=estK(x);(S.wo[cur]=S.wo[cur]||[]).push(x);save();render()}
+function delW(i){S.wo[cur].splice(i,1);save();render()}
+function last(nm){for(let d=cur;d>ad(cur,-400);d=ad(d,-1)){if(d==cur)continue;const a=(S.wo[d]||[]).filter(x=>x.name==nm);if(a.length)return{d,x:a[a.length-1]}}return null}
+function hint(){const el=$("#hn");if(!el||!$("#wn"))return;const l=last(v("wn").trim());el.innerHTML=l?`지난번(${md(l.d)}): ${l.x.w||0}kg × ${l.x.r||0}회 × ${l.x.s||0}세트 <button class="s" onclick="fillL()">불러오기</button>`:""}
+function fillL(){const l=last(v("wn").trim());if(!l)return;$("#ww").value=l.x.w||"";$("#wr").value=l.x.r||"";$("#ws").value=l.x.s||""}
+function wlab(x){return x.t=="수영"?`수영 ${x.dist?x.dist+"m · ":""}${x.stroke||""}`:(x.name?`${esc(x.name)} <span class="mu">${x.part} · ${x.w||0}kg×${x.r||0}×${x.s||0}</span>`:`헬스 · ${x.part}`)}
+function wo(){const mon=ad(cur,-((new Date(cur+"T00:00:00").getDay()+6)%7));let cnt=0;const wk=[..."월화수목금토일"].map((c,i)=>{const d=ad(mon,i),on=(S.wo[d]||[]).length>0;cnt+=on;return`<div>${c}<b class="${on?"on":""}">${+d.slice(8)}</b></div>`}).join("");
+const e=S.wo[cur]||[],swim=wt=="수영",det=wm=="detail"&&!swim;
+return dateBar()+`<div class="card"><h3>이번 주 운동 ${cnt}회</h3><div class="wk">${wk}</div></div><div class="card"><h2>운동 기록</h2><div class="row" style="margin-bottom:8px"><button class="s ${wt=="헬스"?"on":""}" onclick="wt='헬스';render()">헬스</button><button class="s ${swim?"on":""}" onclick="wt='수영';render()">수영</button><span style="flex:1"></span>${swim?"":`<button class="s ${wm=="simple"?"on":""}" onclick="wm='simple';render()">간단</button><button class="s ${det?"on":""}" onclick="wm='detail';render()">상세</button>`}</div>
+<div class="g2">${swim?`<label>거리 (m)<input id="wd" type="number"></label><label>영법<select id="ws">${STROKES.map(s=>`<option>${s}</option>`).join("")}</select></label>`:`<label>부위<select id="wp">${PARTS.map(s=>`<option>${s}</option>`).join("")}</select></label>`+(det?`<label>운동명<input id="wn" placeholder="예: 스쿼트" oninput="hint()"></label><label>무게 (kg)<input id="ww" type="number"></label><label>횟수<input id="wr" type="number"></label><label>세트<input id="ws" type="number"></label>`:"")}<label>시간 (분)${det?" (선택)":""}<input id="wm" type="number"></label></div>${det?'<div id="hn" class="mu" style="margin-top:6px"></div>':""}<button class="b" style="margin-top:10px" onclick="addWo()">추가</button></div>
+<div class="card"><h2>${md(cur)} 운동</h2>${e.length?e.map((x,i)=>`<div class="li"><div>${wlab(x)}<div class="mu">${x.min?x.min+"분 · ":""}약 ${x.kcal}kcal</div></div><button class="x" onclick="delW(${i})">×</button></div>`).join("")+`<div class="mu" style="margin-top:6px">소모 칼로리는 ${lastW()?"인바디 체중":"체중 70kg 가정"} 기준 추정치예요.</div>`:'<p class="mu">아직 기록이 없어요.</p>'}</div>`}
+function saveIB(){const d=v("id");if(!d||n("i_wt")==null)return;const o={d};IB.forEach(a=>o[a[0]]=n("i_"+a[0]));S.inbody=S.inbody.filter(x=>x.d!=d).concat(o).sort((a,b)=>a.d<b.d?-1:1);save();render()}
+function saveWa(){const d=v("wd2"),c=n("wc2");if(!d||c==null)return;S.waist=S.waist.filter(x=>x.d!=d).concat({d,c}).sort((a,b)=>a.d<b.d?-1:1);save();render()}
+function delR(k,d){S[k]=S[k].filter(x=>x.d!=d);save();render()}
+function body(){const m=IB.find(a=>a[0]==met),pts=S.inbody.filter(x=>x[met]!=null).map(x=>({x:x.d,y:x[met]}));
+return`<div class="card"><h2>인바디 기록</h2><label>측정일<input id="id" type="date" value="${td()}"></label><div class="g2" style="margin-top:6px">${IB.map(a=>`<label>${a[1]}${a[2]?" ("+a[2]+")":""}<input id="i_${a[0]}" type="number" step="0.1"></label>`).join("")}</div><button class="b" style="margin-top:10px" onclick="saveIB()">저장</button></div>
+<div class="card"><div class="row" style="margin-bottom:8px">${IB.map(a=>`<button class="s ${met==a[0]?"on":""}" onclick="met='${a[0]}';render()">${a[1]}</button>`).join("")}</div>${chart(pts)}${S.inbody.slice().reverse().map(x=>`<div class="li"><div>${x.d} <span class="mu">${x.wt}kg${x.fp!=null?" · 체지방률 "+x.fp+"%":""}</span></div><button class="x" onclick="delR('inbody','${x.d}')">×</button></div>`).join("")}</div>
+<div class="card"><h2>허리둘레 (주 1회)</h2><div class="g2"><label>측정일<input id="wd2" type="date" value="${td()}"></label><label>허리둘레 (cm)<input id="wc2" type="number" step="0.1"></label></div><button class="b" style="margin:10px 0" onclick="saveWa()">저장</button>${chart(S.waist.map(x=>({x:x.d,y:x.c})))}${S.waist.slice().reverse().map(x=>`<div class="li"><div>${x.d} <span class="mu">${x.c}cm</span></div><button class="x" onclick="delR('waist','${x.d}')">×</button></div>`).join("")}</div>`}
+function rev(){const to=td(),days=[];for(let i=0;i<rng;i++)days.push(ad(to,-i));const fd_=days.filter(d=>(S.meals[d]||[]).length),kc=fd_.length?R(fd_.reduce((a,d)=>a+sum(d).k,0)/fd_.length):0,pr=fd_.length?R(fd_.reduce((a,d)=>a+sum(d).p,0)/fd_.length):0,wd=days.filter(d=>(S.wo[d]||[]).length).length,wk=days.reduce((a,d)=>a+(S.wo[d]||[]).reduce((b,x)=>b+(x.kcal||0),0),0),wd2=days.filter(d=>S.water[d]);
+const wv=R(wd2.reduce((a,d)=>a+S.water[d],0)/(wd2.length||1)),from=days[days.length-1],ib=S.inbody.filter(x=>x.d>=from&&x.wt),wc=S.waist.filter(x=>x.d>=from),dl=(a,k)=>a.length>1?(R((a[a.length-1][k]-a[0][k])*10)/10):null,f=x=>x==null?"기록 부족":(x>0?"+":"")+x;
+return`<div class="card row"><button class="s ${rng==7?"on":""}" onclick="rng=7;render()">최근 7일</button><button class="s ${rng==30?"on":""}" onclick="rng=30;render()">최근 30일</button></div><div class="g2"><div class="card"><h3>평균 섭취</h3><div class="big">${kc}<span class="mu"> kcal</span></div><div class="mu">단백질 평균 ${pr}g · 식단 기록 ${fd_.length}일</div></div><div class="card"><h3>운동</h3><div class="big">${wd}<span class="mu"> 일</span></div><div class="mu">소모 약 ${wk}kcal</div></div><div class="card"><h3>물 평균</h3><div class="big">${wv}<span class="mu"> mL</span></div><div class="mu">기록한 ${wd2.length}일 기준</div><div style="margin-top:6px">음주 ${days.filter(d=>S.drink[d]).length}일</div></div><div class="card"><h3>변화</h3><div>체중 ${f(dl(ib,"wt"))}${typeof dl(ib,"wt")=="number"?"kg":""}</div><div>체지방률 ${f(dl(ib.filter(x=>x.fp!=null),"fp"))}${ib.filter(x=>x.fp!=null).length>1?"%p":""}</div><div>허리 ${f(dl(wc,"c"))}${wc.length>1?"cm":""}</div></div></div>`}
+function set(){const s=S.set;return`<div class="card"><h2>목표</h2><div class="g2"><label>목표 체중 (kg)<input id="s1" type="number" step="0.1" value="${s.gw}"></label><label>목표일<input id="s2" type="date" value="${s.gd}"></label><label>하루 권장 칼로리<input id="s3" type="number" value="${s.kcal}"></label><label>하루 단백질 목표 (g)<input id="s4" type="number" value="${s.pro}"></label><label>하루 물 목표 (mL)<input id="s5" type="number" value="${s.water}"></label><label>시작일<input id="s6" type="date" value="${s.sd}"></label></div><button class="b" style="margin-top:10px" onclick="saveS()">저장</button> <span id="ok" class="mu"></span></div>
+<div class="card"><h2>백업 / 복원</h2><p class="mu">백업을 누르면 아래 칸에 데이터가 나와요. 전체를 복사해서 메모앱 등에 보관하세요. 복원할 땐 붙여넣고 복원을 누르면 돼요. 주 1회 백업을 추천해요.</p><textarea id="bk" rows="5" placeholder="여기에 백업 데이터가 표시돼요">${esc(bk)}</textarea><div class="row" style="margin-top:8px"><button class="b" onclick="mk()">백업 만들기</button><button class="s" onclick="cp()">복사</button><button class="s" id="rs" onclick="rs()">복원</button></div></div>`}
+function saveS(){S.set={gw:v("s1"),sd:v("s6")||"2027-01-01",gd:v("s2"),kcal:v("s3"),pro:v("s4"),water:v("s5")||2000};save();$("#ok").textContent="저장했어요."}
+function mk(){bk=JSON.stringify(S);$("#bk").value=bk;$("#bk").select()}
+function cp(){const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand("copy")}catch(_){}}}
+let armed=0;function rs(){const b=$("#rs");if(!armed){armed=1;b.textContent="한 번 더 누르면 덮어써요";return}armed=0;try{const o=JSON.parse(v("bk"));if(!o||typeof o!="object"||!o.set)throw 0;S=Object.assign(def(),o);save();bk="";render()}catch(e){b.textContent="데이터 형식이 올바르지 않아요"}}
+render();
+</script>
+</body>
+</html>
